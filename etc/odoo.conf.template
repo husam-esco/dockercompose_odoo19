@@ -1,0 +1,136 @@
+[options]
+; Odoo Configuration File - Production Template
+; This file contains production-ready settings for Odoo 19
+
+; ====================
+; Database Settings
+; ====================
+db_host = db
+db_port = 5432
+db_name = ${ODOO_DB_NAME}
+db_user = ${ODOO_DB_USER}
+db_password = ${ODOO_DB_PASSWORD}
+db_maxconn = 64
+db_template = template0
+
+; Database connection pooling
+db_sslmode = prefer
+
+; ====================
+; Server Settings
+; ====================
+http_port = ${ODOO_PORT}
+http_interface = ${ODOO_HOST}
+longpolling_port = ${LONGPOLLING_PORT}
+
+; Admin settings
+admin_passwd = ${ADMIN_PASSWORD}
+
+; Server limits
+limit_memory_hard = ${ODOO_LIMIT_MEMORY_HARD}
+limit_memory_soft = ${ODOO_LIMIT_MEMORY_SOFT}
+limit_time_cpu = ${ODOO_LIMIT_TIME_CPU}
+limit_time_real = ${ODOO_LIMIT_TIME_REAL}
+
+; ====================
+; Worker Configuration
+; ====================
+; Production worker settings
+workers = ${ODOO_WORKERS}
+max_cron_threads = ${ODOO_MAX_CRON_THREADS}
+
+; Worker timeout settings
+worker_timeout = 300
+
+; ====================
+; Security Settings
+; ====================
+; Secret key for session management
+secret = ${SECRET_KEY}
+
+; Security headers
+secure_session_cookie = True
+secure_form = True
+
+; CSRF protection
+csrf_protection = True
+
+; XSS protection
+xss_protection = True
+
+; Content Security Policy
+csp_report_only = False
+
+; ====================
+; Logging Configuration
+; ====================
+log_level = ${LOG_LEVEL}
+log_handler = ${LOG_HANDLER}
+
+; Log file settings
+logfile = /var/log/odoo/odoo.log
+logrotate = True
+
+; Syslog settings (optional)
+; syslog = True
+; syslog_facility = local0
+
+; ====================
+; Email/SMTP Settings
+; ====================
+smtp_server = ${SMTP_SERVER}
+smtp_port = ${SMTP_PORT}
+smtp_user = ${SMTP_USER}
+smtp_password = ${SMTP_PASSWORD}
+smtp_ssl = ${SMTP_SSL}
+
+; Email settings
+email_from = ${SMTP_USER}
+email_smtp_password = ${SMTP_PASSWORD}
+
+; ====================
+; Performance Optimization
+; ====================
+; Cache settings
+cache_redis = False
+; redis_host = redis
+; redis_port = 6379
+
+; Static file serving
+serve_static = True
+
+; Database query optimization
+db_debug = False
+
+; ====================
+; Addons & Modules
+; ====================
+addons_path = /usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+
+; Development settings (set to False in production)
+dev_mode = False
+debug_mode = False
+
+; Auto-reload (development only)
+auto_reload = False
+
+; ====================
+; Internationalization
+; ====================
+language = en_US
+timezone = UTC
+
+; ====================
+; Additional Settings
+; ====================
+; Backup settings
+backup_dir = /var/lib/odoo/backups
+
+; Temp directory
+tmp_path = /tmp
+
+; Data directory
+data_dir = /var/lib/odoo/data
+
+; Session storage
+session_redis = False

@@ -1,0 +1,118 @@
+cat > .gitignore << 'EOF'
+# ============================================
+# SECRETS & CREDENTIALS (NEVER COMMIT!)
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.production
+.env.production.local
+
+# Private keys and certificates
+*.key
+*.pem
+nginx/ssl/*.crt
+nginx/ssl/*.key
+nginx/ssl/*.pem
+
+# ============================================
+# RUNTIME DATA
+# ============================================
+postgresql/
+mongodb/
+backups/
+logs/
+*.log
+
+# ============================================
+# DOCKER & CONTAINERS
+# ============================================
+docker-compose.override.yml
+.dockerignore
+
+# ============================================
+# IDE & EDITOR
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# ============================================
+# PYTHON
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ============================================
+# NODE (if using)
+# ============================================
+node_modules/
+package-lock.json
+yarn.lock
+npm-debug.log
+
+# ============================================
+# OS
+# ============================================
+Thumbs.db
+.AppleDouble
+.LSOverride
+._*
+
+# ============================================
+# TEMPORARY FILES
+# ============================================
+*.tmp
+*.bak
+*.orig
+*.backup
+*~
+
+# ============================================
+# DEPLOYMENT LOGS & ARTIFACTS
+# ============================================
+deployment.log
+*-deployment.log
+
+# ============================================
+# VSCODE EXTENSIONS
+# ============================================
+extensions/
+
+# ============================================
+# GIT SPECIFIC
+# ============================================
+*.orig
+*.BACKUP.*
+*.BASE.*
+*.REMOTE.*
+*.LOCAL.*
+EOF
+
+git add .gitignore
